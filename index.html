@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CyberShield — Connected Devices</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#071018;color:#e8f4ff;font-family:Arial,sans-serif}
+.wrap{max-width:1050px;margin:auto;padding:24px}.card{background:#0c1722;border:1px solid #1d3445;border-radius:15px;padding:20px}
+h1{margin:0}.muted{color:#8195a7;font-size:13px}.top{display:flex;justify-content:space-between;gap:12px;align-items:center}
+button{background:#102b3a;color:#19d3ff;border:1px solid #245166;padding:10px 15px;border-radius:8px;cursor:pointer}
+table{width:100%;border-collapse:collapse;margin-top:18px;font-size:13px}th,td{text-align:left;padding:13px 8px;border-bottom:1px solid #1d3445}
+th{color:#8195a7;font-size:11px}.online{color:#32e59a}.unknown{color:#ffd166}.note{margin-top:16px;color:#8195a7;font-size:11px;line-height:1.6}
+@media(max-width:650px){table{font-size:11px}.wrap{padding:12px}.top{align-items:flex-start;flex-direction:column}}
+</style></head>
+<body><main class="wrap"><section class="card">
+<div class="top"><div><h1>🛡️ Connected Devices</h1><p class="muted">Authorized-network device dashboard</p></div><button onclick="refresh()">Refresh</button></div>
+<table><thead><tr><th>DEVICE</th><th>IP ADDRESS</th><th>MAC</th><th>TYPE</th><th>STATUS</th><th>LAST SEEN</th></tr></thead>
+<tbody id="devices"></tbody></table>
+<p class="note">This browser-only file cannot access your router's client table. The displayed entries are clearly marked as sample data. For real devices, connect the page to your own router's authorized API or a local backend. No password cracking, credential extraction, port scanning, or unauthorized network access is performed.</p>
+</section></main>
+<script>
+"use strict";
+const sample=[
+["Workstation-01","192.168.1.10","AA:BB:CC:11:22:33","PC","Online","Now"],
+["Mobile-01","192.168.1.11","AA:BB:CC:44:55:66","Phone","Online","Now"],
+["Tablet-01","192.168.1.12","AA:BB:CC:77:88:99","Tablet","Online","2 min ago"],
+["Unknown-01","192.168.1.20","AA:BB:CC:00:11:22","Unknown","Online","5 min ago"]
+];
+function render(){
+ const body=document.getElementById("devices"); body.textContent="";
+ sample.forEach(d=>{
+  const tr=document.createElement("tr");
+  d.forEach((v,i)=>{const td=document.createElement("td");td.textContent=v;if(i===4)td.className=v==="Online"?"online":"unknown";tr.appendChild(td)});
+  body.appendChild(tr);
+ });
+}
+function refresh(){render();alert("Dashboard refreshed. Connect an authorized router/API backend for live device data.");}
+render();
+</script></body></html>
